@@ -1,0 +1,22 @@
+name: AbilityCharacters
+version: '${project.version}'
+main: com.abilitycharacters.AbilityCharacters
+api-version: '1.21'
+description: Random ability characters with soulbound weapons, domains and a craftable reroll.
+author: AbilityCharacters
+# Soft dependencies: the plugin works with or without them.
+# Geyser/Floodgate -> Bedrock players are detected and get a right-click fallback.
+# ViaVersion       -> client protocol is shown in /ability info.
+softdepend: [Geyser-Spigot, floodgate, ViaVersion, ViaBackwards, ViaRewind]
+commands:
+  ability:
+    description: Use abilities and manage your character.
+    usage: /<command> <1|2|info|set|givereroll|reload>
+    aliases: [abil]
+permissions:
+  abilitycharacters.use:
+    description: Use abilities.
+    default: true
+  abilitycharacters.admin:
+    description: Set characters, give rerolls, reload.
+    default: op

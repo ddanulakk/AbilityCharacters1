@@ -1,0 +1,111 @@
+# AbilityCharacters configuration. All times are in seconds, multipliers are plain factors.
+# Edit, then run /ability reload (or restart the server on exaroton).
+
+settings:
+  # Item used for every Hexagon. Any item works; a sword keeps normal melee damage.
+  weapon-material: NETHERITE_SWORD
+  # Bedrock players (via Geyser) often can't press "swap offhand" easily.
+  # With this on they can right-click the weapon instead (sneak + right-click = ability 2).
+  bedrock-right-click: true
+  # Fallback Bedrock detection when Floodgate isn't installed (Geyser default username prefix).
+  bedrock-username-prefix: "."
+  # Reroll never gives you the character you already have.
+  reroll-allow-same: false
+  # Bolt's 11th hit: vanilla crit is 1.5x
+  crit-multiplier: 1.5
+
+clash:
+  # Opening a domain within reach of one that is younger than this many seconds starts a domain clash.
+  # Older domains simply refuse the new one ("Too close to another domain").
+  window-seconds: 1.5
+  # In a clash both domains merge into one shared space; every owner and target in it is trapped.
+  # Both domains keep their own effects, and their countdowns are frozen.
+  # The clash ends when an owner dies, or when a Bolt user's Thunderclap hits a domain from outside this many times:
+  strikes-required: 4
+  strike-range: 6                         # max distance from the domain wall for a Thunderclap to count
+  max-duration: 0                         # safety cap in seconds; 0 = no cap
+
+characters:
+  void:
+    ability1:                             # Revelation (does not glow you)
+      cooldown: 10
+      duration: 5
+      radius: 10
+    ability2:                             # Void Domain
+      cooldown: 50
+      duration: 15
+      radius: 10                          # players within this radius get trapped
+      wall-thickness: 2
+      damage-per-second: 1.0              # 1.0 = 1 HP, to everything inside except you
+      blocks-per-tick: 1200               # lower = smoother on weak servers
+
+  flux:
+    passive:
+      speed-amplifier: 1                  # 1 = Speed II
+    ability1:                             # Shrink
+      cooldown: 30
+      duration: 20
+      scale: 0.75
+      damage-taken-multiplier: 1.05       # 5% more damage taken while shrunk
+    ability2:                             # Colossus
+      cooldown: 30
+      duration: 20
+      scale: 1.25
+      damage-dealt-multiplier: 1.075      # 7.5% more damage dealt while grown
+
+  rime:
+    passive:
+      chance: 0.125                       # 12.5%
+      damage-multiplier: 1.25             # 25% more damage
+    ability1:                             # Flash Freeze
+      cooldown: 15
+      armed-timeout: 10                   # how long the charged hit stays available
+      freeze-duration: 1.25
+    ability2:                             # Absolute Zero (black domain)
+      cooldown: 120
+      duration: 20
+      radius: 15
+      wall-thickness: 2
+      blocks-per-tick: 1200
+      slowness-amplifier: 1               # 1 = Slowness II
+
+  bolt:
+    passive:
+      hits-required: 11
+      damage-multiplier: 1.15             # +15% on top of the crit
+    ability1:                             # Thunderclap
+      cooldown: 12
+      radius: 8
+      strength: 1.8
+    ability2:                             # Eye of the Storm
+      cooldown: 90
+      duration: 15
+      radius: 10
+      damage-per-second: 1.0              # 1.0 = half a heart
+      decorative-strikes: 2
+
+  gamble:
+    ability1:                             # Gambit
+      cooldown: 25
+      duration: 10
+      health-cost: 5.0                    # 5 HP = 2.5 hearts (needs more health than this)
+      strength-amplifier: 2               # 2 = Strength III
+      speed-amplifier: 1                  # 1 = Speed II
+    ability2:                             # Dice Roll (+ Jackpot). Gamble has no passive.
+      cooldown: 65
+      duration: 3                         # how long the roll stays ready for your next hit
+      multipliers: [1.0, 1.25, 1.5, 1.75, 2.0, 3.0]   # rolls 1 to 6; the best roll of the chain counts
+      # Every 6 gives another roll. This many 6s in a row is a Jackpot:
+      jackpot-sixes: 3
+      jackpot-duration: 11.4              # seconds immortal
+      jackpot-damage-multiplier: 1.5      # every hit during the Jackpot
+
+  gravity:                                # suggested 6th Hexagon
+    ability1:                             # Singularity
+      cooldown: 20
+      radius: 10
+      strength: 1.5
+    ability2:                             # Zero-G
+      cooldown: 45
+      radius: 8
+      duration: 3
